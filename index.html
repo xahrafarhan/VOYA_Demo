@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOYA | No App. Just WhatsApp.</title>
+<style>
+:root{--green:#087f5b;--green2:#0ba875;--ink:#14251f;--muted:#6b7b75;--line:#e5ece8;--bg:#f4f7f5;--white:#fff;--amber:#f3b64a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial;color:var(--ink)}
+header{background:#092e25;color:#fff;padding:17px 4.5%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#0ba875;display:grid;place-items:center;font-size:22px;font-weight:900}.brand b{font-size:21px;letter-spacing:1.5px}.brand small{display:block;color:#b6d6ca;font-size:11px;letter-spacing:.7px}
+.topright{font-size:12px;color:#c3d9d1}.live{display:inline-block;width:8px;height:8px;background:#54e39e;border-radius:50%;margin-right:7px}
+main{max-width:1440px;margin:0 auto;padding:27px 4.5% 50px}.intro{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px;gap:20px}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;font-size:11px;letter-spacing:1.5px}.intro h1{font-size:29px;margin:7px 0 5px;letter-spacing:-.8px}.intro p{margin:0;color:var(--muted);font-size:14px}.demo-badge{background:#fff4db;color:#91600c;padding:9px 13px;border-radius:30px;font-size:11px;font-weight:800;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:18px}.metric,.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 14px #12352a08}.metric{padding:16px 18px}.metric small{color:var(--muted);font-size:12px}.metric strong{display:block;font-size:25px;margin-top:7px}.metric span{font-size:11px;color:var(--green)}
+.grid{display:grid;grid-template-columns:1.03fr 1.1fr .95fr;gap:16px;align-items:start}.panel{overflow:hidden}.panelhead{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.panelhead h2{font-size:14px;margin:0}.panelhead small{font-size:10px;color:var(--muted)}.panelbody{padding:16px 18px}
+.chat{background:#e9f2ec;min-height:450px;padding:14px;border-radius:12px;display:flex;flex-direction:column;gap:10px}.chatbar{display:flex;align-items:center;gap:9px;padding:0 0 10px;border-bottom:1px solid #d4e3d9}.avatar{width:32px;height:32px;border-radius:50%;background:#0a805b;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}.chatbar b{font-size:12px}.chatbar small{display:block;font-size:10px;color:#668075;margin-top:2px}.bubble{max-width:88%;padding:10px 12px;border-radius:12px;font-size:12px;line-height:1.5;box-shadow:0 1px 2px #0000000b}.bot{background:#fff;border-top-left-radius:3px;align-self:flex-start}.user{background:#d5f7df;border-top-right-radius:3px;align-self:flex-end}.bubble time{display:block;color:#8a9b91;font-size:9px;text-align:right;margin-top:4px}.chat-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}.chip{border:1px solid #9bc9ad;background:#fff;color:#087f5b;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer}.chip:hover{background:#e5fff0}.booking-card{border:1px solid #cfe2d5;background:#fff;border-radius:10px;padding:10px;margin-top:3px;font-size:11px}.booking-card b{display:block;margin-bottom:5px}.booking-card div{display:flex;justify-content:space-between;padding:3px 0;color:#53675d}
+.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--green);color:#fff;font-weight:800;font-size:11px;cursor:pointer}.btn:hover{background:#06694b}.btn.secondary{background:#e9f5ef;color:#087f5b;border:1px solid #cfe5d8}.btn:disabled{opacity:.4;cursor:not-allowed}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.route{background:#f5f8f6;border-radius:12px;padding:14px}.route-line{display:flex;gap:11px;align-items:flex-start;margin:5px 0 13px}.pin{width:10px;height:10px;border-radius:50%;background:#0ba875;margin-top:4px;box-shadow:0 0 0 4px #dff5e9}.pin.end{background:#e6a63c;box-shadow:0 0 0 4px #fff0d2}.route-line b{display:block;font-size:12px}.route-line small{font-size:10px;color:var(--muted)}.route-connector{height:20px;border-left:1px dashed #9bb9aa;margin: -8px 0 -3px 4px}
+.fare{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.fare:last-child{border:0}.fare span{font-size:11px;color:var(--muted)}.fare strong{font-size:15px}.fare.total strong{font-size:23px;color:var(--green)}.driver{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;margin-top:13px}.driverpic{width:42px;height:42px;border-radius:50%;background:#e2eee7;display:grid;place-items:center;font-size:20px}.driver b{font-size:12px}.driver small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.tag{margin-left:auto;background:#e5f7ed;color:#087f5b;border-radius:20px;padding:5px 8px;font-size:9px;font-weight:800}
+.tablewrap{overflow:auto}.dispatch{width:100%;border-collapse:collapse;min-width:600px}.dispatch th{text-align:left;color:#809088;font-size:10px;font-weight:700;padding:11px 12px;background:#f8faf9}.dispatch td{font-size:11px;padding:13px 12px;border-top:1px solid var(--line)}.status{padding:5px 8px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.pending{background:#fff2d7;color:#986400}.assigned{background:#e5f2ff;color:#27649a}.progress{background:#efe8ff;color:#6944a5}.done{background:#e1f6e9;color:#087f5b}
+.lower{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px}.activity{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:11px}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#0ba875;margin-top:4px;flex:none}.activity small{display:block;color:var(--muted);font-size:10px;margin-top:3px}.mapbox{height:180px;background:linear-gradient(135deg,#eaf2ed,#f8faf8);border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center}.mapbox:before,.mapbox:after{content:"";position:absolute;width:140%;height:1px;background:#d1e1d7;transform:rotate(-22deg)}.mapbox:after{transform:rotate(31deg)}.maplabel{position:absolute;z-index:1;background:#fff;border:1px solid #dce9e0;padding:6px 9px;border-radius:7px;font-size:10px;box-shadow:0 2px 7px #0001}.maplabel.a{left:12%;top:25%}.maplabel.b{right:10%;bottom:22%}.maproute{position:absolute;width:48%;height:2px;background:#0ba875;transform:rotate(24deg);z-index:1}.mapnote{z-index:2;background:#fff9;border-radius:20px;padding:5px 9px;font-size:9px;color:#567064}
+footer{text-align:center;color:#82918a;font-size:10px;margin-top:22px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr 1fr}.grid .dispatchpanel{grid-column:1/-1}.lower{grid-template-columns:1fr}}
+@media(max-width:680px){header{padding:14px 5%}.topright{display:none}main{padding:20px 4%}.intro{align-items:flex-start;flex-direction:column}.intro h1{font-size:24px}.metrics{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.grid .dispatchpanel{grid-column:auto}.lower{grid-template-columns:1fr}.metric strong{font-size:21px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">V</div><div><b>VOYA</b><small>NO APP. JUST WHATSAPP.</small></div></div><div class="topright"><span class="live"></span>Dispatch simulation · Kano service area</div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">Mobility, made conversational</div><h1>Live booking & dispatch demo</h1><p>See how a passenger books a Keke through WhatsApp and how VOYA coordinates the trip.</p></div><div class="demo-badge">● DEMO DATA — NOT A LIVE BOOKING</div></div>
+<section class="metrics">
+<div class="metric"><small>Today's demo requests</small><strong id="mRequests">18</strong><span>+3 in the last hour</span></div>
+<div class="metric"><small>Available Keke drivers</small><strong id="mDrivers">07</strong><span>Across the sample service zone</span></div>
+<div class="metric"><small>Trips in progress</small><strong id="mTrips">02</strong><span>Live status simulation</span></div>
+<div class="metric"><small>Average dispatch time</small><strong>2.4 min</strong><span>Illustrative demo metric</span></div>
+</section>
+<section class="grid">
+<div class="panel">
+<div class="panelhead"><h2>01 · WhatsApp booking conversation</h2><small>PASSENGER VIEW</small></div>
+<div class="panelbody"><div class="chat">
+<div class="chatbar"><div class="avatar">V</div><div><b>VOYA Mobility</b><small>Business account · typically replies instantly</small></div></div>
+<div class="bubble user">Hi, I need a Keke please. <time>10:41</time></div>
+<div class="bubble bot">Hello! 👋 Welcome to VOYA. I can arrange a nearby Keke for you. Where should we pick you up? <time>10:41</time></div>
+<div class="bubble user">Murtala Muhammad Way, near the Kano State Library. <time>10:42</time></div>
+<div class="bubble bot">Got it. Where are you heading? <time>10:42</time></div>
+<div class="bubble user">Kano City Centre. <time>10:42</time></div>
+<div class="bubble bot">Thanks! I have your route. One moment while I check nearby available drivers and calculate an estimated fare. <time>10:42</time></div>
+<div id="dynamicChat"></div>
+</div>
+<div class="btnrow"><button class="btn" id="simulateBtn" onclick="simulateBooking()">▶ Run booking simulation</button><button class="btn secondary" onclick="resetDemo()">Reset demo</button></div>
+</div></div>
+<div class="panel">
+<div class="panelhead"><h2>02 · Fare & driver assignment</h2><small>DISPATCH RESULT</small></div>
+<div class="panelbody">
+<div class="route">
+<div class="route-line"><span class="pin"></span><div><b>Pickup</b><small>Murtala Muhammad Way · near Kano State Library</small></div></div><div class="route-connector"></div>
+<div class="route-line"><span class="pin end"></span><div><b>Destination</b><small>Kano City Centre</small></div></div>
+</div>
+<div class="fare"><span>Estimated route distance</span><strong>3.8 km</strong></div>
+<div class="fare"><span>Base fare</span><strong>₦500</strong></div>
+<div class="fare"><span>Distance component</span><strong>₦400</strong></div>
+<div class="fare"><span>Service / dispatch fee</span><strong>₦100</strong></div>
+<div class="fare total"><span>Estimated total fare</span><strong>₦1,000</strong></div>
+<div class="driver" id="driverCard"><div class="driverpic">🛺</div><div><b>No driver assigned yet</b><small>Run the booking simulation to match a driver.</small></div><span class="tag" id="driverTag">WAITING</span></div>
+<div class="btnrow"><button class="btn" id="assignBtn" onclick="assignDriver()" disabled>Assign nearest driver</button><button class="btn secondary" id="startBtn" onclick="startTrip()" disabled>Start trip</button><button class="btn secondary" id="completeBtn" onclick="completeTrip()" disabled>Complete trip</button></div>
+<p style="font-size:10px;color:#82918a;line-height:1.5;margin:12px 0 0">Fare is illustrative and must be configured using VOYA's approved fare rules, route data and operating area before launch.</p>
+</div></div>
+<div class="panel">
+<div class="panelhead"><h2>03 · Dispatch overview</h2><small>OPERATIONS</small></div>
+<div class="panelbody">
+<div class="mapbox"><div class="maplabel a">📍 Passenger pickup</div><div class="maproute"></div><div class="maplabel b">🛺 Driver location</div><div class="mapnote">Illustrative route · not GPS navigation</div></div>
+<div style="display:flex;justify-content:space-between;margin:14px 0 8px;font-size:11px"><b>Matched driver</b><span style="color:#087f5b;font-weight:800" id="matchStatus">Awaiting assignment</span></div>
+<div class="activity"><span class="dot"></span><div>Request received<small>Passenger initiated booking via WhatsApp · 10:41</small></div></div>
+<div class="activity"><span class="dot" id="assignDot" style="background:#c7d3cc"></span><div id="assignActivity">Driver matching pending<small>VOYA checks availability and proximity</small></div></div>
+<div class="activity"><span class="dot" id="tripDot" style="background:#c7d3cc"></span><div id="tripActivity">Trip not started<small>Awaiting driver acceptance</small></div></div>
+<div class="activity"><span class="dot" id="completeDot" style="background:#c7d3cc"></span><div id="completeActivity">Trip completion pending<small>Passenger confirmation and rating</small></div></div>
+</div></div>
+<div class="panel dispatchpanel" style="grid-column:1/-1">
+<div class="panelhead"><h2>04 · Dispatch dashboard — active requests</h2><small>BOOKING QUEUE</small></div>
+<div class="tablewrap"><table class="dispatch"><thead><tr><th>BOOKING ID</th><th>PASSENGER</th><th>PICKUP → DESTINATION</th><th>DRIVER</th><th>FARE</th><th>STATUS</th></tr></thead><tbody id="dispatchRows">
+<tr><td>VY-1048</td><td>Amina Y.</td><td>Sabon Gari → Zoo Road</td><td>Usman A.</td><td>₦1,400</td><td><span class="status progress">IN TRANSIT</span></td></tr>
+<tr><td>VY-1047</td><td>Musa I.</td><td>Hotoro → Kofar Ruwa</td><td>Abubakar S.</td><td>₦1,800</td><td><span class="status assigned">DRIVER ASSIGNED</span></td></tr>
+<tr id="newRow"><td>VY-1049</td><td>Demo Passenger</td><td>Murtala Muhammad Way → City Centre</td><td id="rowDriver">—</td><td>₦1,000</td><td><span class="status pending" id="rowStatus">AWAITING MATCH</span></td></tr>
+</tbody></table></div></div>
+</section>
+<section class="lower">
+<div class="panel"><div class="panelhead"><h2>How VOYA handles the request</h2><small>WORKFLOW</small></div><div class="panelbody" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px">
+<div><div class="eyebrow">01</div><b style="font-size:12px">Request</b><p style="font-size:10px;color:var(--muted);line-height:1.5">Passenger messages VOYA on WhatsApp and shares pickup and destination.</p></div>
+<div><div class="eyebrow">02</div><b style="font-size:12px">Quote</b><p style="font-size:10px;color:var(--muted);line-height:1.5">System estimates route and presents the fare before confirmation.</p></div>
+<div><div class="eyebrow">03</div><b style="font-size:12px">Dispatch</b><p style="font-size:10px;color:var(--muted);line-height:1.5">Available nearby driver receives the trip and accepts it.</p></div>
+<div><div class="eyebrow">04</div><b style="font-size:12px">Complete</b><p style="font-size:10px;color:var(--muted);line-height:1.5">Trip is completed, recorded and made available for rating.</p></div>
+</div></div>
+<div class="panel"><div class="panelhead"><h2>Operations note</h2><small>FOR THE PILOT</small></div><div class="panelbody" style="font-size:11px;color:#5f7168;line-height:1.65">This is an interactive front-end prototype. It demonstrates the passenger journey and dispatch logic with sample data. A live service requires a WhatsApp Business Platform number, verified Meta webhook, backend/API, driver onboarding and availability, map/routing integration, fare rules and a secure database.</div></div>
+</section>
+<footer>VOYA · No App. Just WhatsApp. &nbsp;|&nbsp; Interactive product demonstration · Sample Kano journey</footer>
+</main>
+<script>
+let stage=0;
+const $=id=>document.getElementById(id);
+function addBubble(txt,kind='bot'){const d=document.createElement('div');d.className='bubble '+kind;d.innerHTML=txt+'<time>10:43</time>';$('dynamicChat').appendChild(d);}
+function simulateBooking(){
+ if(stage>0)return;
+ stage=1;$('simulateBtn').disabled=true;
+ addBubble('Your estimated fare is <b>₦1,000</b> for approximately 3.8 km. Would you like me to find a Keke?');
+ addBubble('Yes, please book it.','user');
+ addBubble('Booking request <b>VY-1049</b> created. I am checking nearby drivers now.');
+ $('assignBtn').disabled=false;$('mRequests').textContent='19';
+}
+function assignDriver(){
+ if(stage!==1)return;stage=2;
+ $('driverCard').innerHTML='<div class="driverpic">🛺</div><div><b>Abdulrahman Sani</b><small>VOYA Driver · Keke ID KKE-028 · 4.8 ★ · 4 min away</small></div><span class="tag">ACCEPTED</span>';
+ $('driverTag').textContent='ACCEPTED';$('matchStatus').textContent='Driver accepted';
+ $('assignActivity').innerHTML='Abdulrahman Sani accepted the request<small>KKE-028 · estimated arrival 4 minutes</small>';
+ $('assignDot').style.background='#0ba875';$('rowDriver').textContent='Abdulrahman S.';$('rowStatus').textContent='DRIVER ASSIGNED';$('rowStatus').className='status assigned';
+ $('assignBtn').disabled=true;$('startBtn').disabled=false;
+ addBubble('Good news! Abdulrahman has accepted your trip. Keke ID: <b>KKE-028</b>. He is about 4 minutes away. Estimated fare: <b>₦1,000</b>.');
+ addBubble('Thank you!','user');
+}
+function startTrip(){
+ if(stage!==2)return;stage=3;$('startBtn').disabled=true;$('completeBtn').disabled=false;
+ $('driverTag').textContent='ON TRIP';$('driverCard').querySelector('.tag').textContent='ON TRIP';
+ $('matchStatus').textContent='Trip in progress';$('tripDot').style.background='#8058c7';
+ $('tripActivity').innerHTML='Driver marked trip as started<small>Passenger notified · 10:48</small>';
+ $('rowStatus').textContent='IN TRANSIT';$('rowStatus').className='status progress';$('mTrips').textContent='03';
+ addBubble('Your trip has started. Have a safe journey! You can contact your driver through this WhatsApp booking.');
+}
+function completeTrip(){
+ if(stage!==3)return;stage=4;$('completeBtn').disabled=true;
+ $('driverTag').textContent='COMPLETED';$('driverCard').querySelector('.tag').textContent='COMPLETED';
+ $('matchStatus').textContent='Trip completed';$('completeDot').style.background='#0ba875';
+ $('completeActivity').innerHTML='Trip completed · fare recorded ₦1,000<small>Passenger invited to rate the journey</small>';
+ $('rowStatus').textContent='COMPLETED';$('rowStatus').className='status done';$('mTrips').textContent='02';
+ addBubble('You have arrived at Kano City Centre. Your trip is complete. Thank you for riding with VOYA! How was your experience?');
+ addBubble('★★★★★ Great service.','user');
+}
+function resetDemo(){stage=0;$('dynamicChat').innerHTML='';$('simulateBtn').disabled=false;$('assignBtn').disabled=true;$('startBtn').disabled=true;$('completeBtn').disabled=true;
+ $('driverCard').innerHTML='<div class="driverpic">🛺</div><div><b>No driver assigned yet</b><small>Run the booking simulation to match a driver.</small></div><span class="tag" id="driverTag">WAITING</span>';
+ $('matchStatus').textContent='Awaiting assignment';$('assignActivity').innerHTML='Driver matching pending<small>VOYA checks availability and proximity</small>';$('tripActivity').innerHTML='Trip not started<small>Awaiting driver acceptance</small>';$('completeActivity').innerHTML='Trip completion pending<small>Passenger confirmation and rating</small>';
+ ['assignDot','tripDot','completeDot'].forEach(x=>$(x).style.background='#c7d3cc');$('rowDriver').textContent='—';$('rowStatus').textContent='AWAITING MATCH';$('rowStatus').className='status pending';$('mRequests').textContent='18';$('mTrips').textContent='02';
+}
+</script></body></html>
